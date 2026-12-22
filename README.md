@@ -72,6 +72,10 @@ cd windows && npm ci && npm run dist      # Windows installer
 
 `npm test` inside `windows` opens the app, types in it and checks every section.
 
+## License
+
+The code is under the [MIT License](LICENSE). The font and libraries below keep their own.
+
 ## Credits
 
 [Courier Prime](https://github.com/quoteunquoteapps/CourierPrime) (SIL Open Font License) · [jsPDF](https://github.com/parallax/jsPDF) (MIT) · [Electron](https://www.electronjs.org) (MIT, Windows only). The trackpad taps were made possible by what [TPHaptics](https://github.com/jgm240/TPHaptics) and [nospeaker](https://github.com/os6/nospeaker) figured out.
@@ -111,3 +115,5 @@ La app es gratis y no está firmada con un certificado de desarrollador de pago,
 La app está en español e inglés: toma el idioma del sistema y se cambia en el menú, donde también hay una guía corta. Los atajos son los de la tabla de arriba, con Ctrl en vez de ⌘ en Windows.
 
 **Lo que escribes es tuyo:** no hay cuentas ni rastreo, y la app funciona sin internet. Los documentos se guardan dentro de la app, en tu computadora, así que exporta lo que quieras respaldar.
+
+El código tiene [licencia MIT](LICENSE): puedes usarlo, modificarlo y compartirlo.
