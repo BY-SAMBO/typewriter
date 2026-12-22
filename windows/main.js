@@ -56,7 +56,7 @@ function buildMenu() {
 function createWindow() {
   win = new BrowserWindow({
     width: 1320, height: 860, minWidth: 720, minHeight: 520,
-    backgroundColor: '#d6d8db',
+    backgroundColor: '#9a9eb0',
     title: 'Typewriter',
     icon: path.join(__dirname, 'web', 'icon.png'),
     autoHideMenuBar: true,                 // el menú aparece con la tecla Alt

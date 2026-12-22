@@ -17,8 +17,11 @@
     --cw: 11px;
     --gap: 30px;
     --light: 0;
-    --ink: #262421;
-    --ui-fg: #3b3c40;
+    --cx: 0px;
+    --ct: 85ms;
+    --ce: cubic-bezier(.2, .8, .3, 1);
+    --ink: #25222b;
+    --ui-fg: #2b2a34;
     --ui-bg: rgba(255, 255, 255, .45);
     --ui-bg2: #eceae6;
     --ui-line: rgba(0, 0, 0, .12);
@@ -34,46 +37,48 @@
   * { box-sizing: border-box; }
   html, body {
     margin: 0; height: 100%; overflow: hidden;
-    background: #c9cbcf;
+    background: #9a9eb0;
     -webkit-font-smoothing: antialiased;
     -webkit-user-select: none; user-select: none;
   }
-  body.night { background: #121110; }
+  body.night { background: #14151d; }
 
   /* ================= Escena ================= */
+  /* --cx: dónde va el carro sobre la barra (px desde el centro); --ct: cuánto tarda en llegar */
   #room {
-    position: fixed; inset: 0;
-    background: linear-gradient(180deg, #e2e3e6 0%, #d6d8db calc(var(--bar) - 1px), #c3c5c9 var(--bar), #b5b7bb 100%);
+    position: fixed; inset: 0; overflow: hidden;
+    background:
+      radial-gradient(ellipse 70% 80% at 100% 0%, rgba(98, 96, 106, .55), transparent 70%),
+      linear-gradient(180deg, #8c92a8 0%, #9a9eb0 calc(var(--bar) - 1px), #a9acbc var(--bar), #9497a8 100%);
     transition: background .8s;
   }
   body.night #room {
-    background: linear-gradient(180deg, #121110 0%, #1c1a18 calc(var(--bar) - 1px), #0f0e0d var(--bar), #0a0a09 100%);
+    background:
+      radial-gradient(ellipse 70% 80% at 100% 0%, rgba(8, 7, 10, .6), transparent 70%),
+      linear-gradient(180deg, #14151d 0%, #1d1e28 calc(var(--bar) - 1px), #191a22 var(--bar), #0d0d12 100%);
   }
-  #beam-blur {
-    position: absolute; left: 50%; top: 0; height: var(--bar);
-    width: 130vmax; transform: translateX(-50%);
-    filter: blur(20px); pointer-events: none;
-  }
+  /* abanico de luz: nítido junto a la lámpara y cada vez más difuso al alejarse */
   #beam {
-    position: absolute; inset: 0;
-    background: radial-gradient(ellipse 30% 105% at 50% 100%,
-      rgba(255, 249, 230, 1) 0%, rgba(255, 240, 200, 1) 20%,
-      rgba(252, 238, 205, .75) 45%, rgba(245, 240, 228, 0) 85%);
-    clip-path: polygon(48.5% 100%, 51.5% 100%, 64% 0%, 20% 0%);
-    transition: opacity .8s;
+    position: absolute; left: 50%; top: 0; height: var(--bar); width: 220vh; margin-left: -110vh;
+    background: radial-gradient(ellipse 72vh 62vh at 50% 100%,
+      #fbdc8c 0%, #f5ca7e 20%, rgba(238, 182, 120, .97) 40%, rgba(226, 174, 130, .68) 62%,
+      rgba(200, 172, 152, .28) 83%, rgba(180, 175, 175, 0) 100%);
+    -webkit-mask-image: conic-gradient(from 270deg at 50% calc(100% + 12px), transparent 17deg, rgba(0,0,0,.5) 27deg, #000 39deg, #000 137deg, rgba(0,0,0,.5) 151deg, transparent 162deg);
+            mask-image: conic-gradient(from 270deg at 50% calc(100% + 12px), transparent 17deg, rgba(0,0,0,.5) 27deg, #000 39deg, #000 137deg, rgba(0,0,0,.5) 151deg, transparent 162deg);
+    transform: translateX(var(--cx)); transition: transform var(--ct) var(--ce), opacity .8s;
+    will-change: transform; pointer-events: none;
   }
   body.night #beam {
-    background: radial-gradient(ellipse 30% 100% at 50% 100%,
-      rgba(255, 214, 150, .55) 0%, rgba(255, 190, 120, .32) 25%,
-      rgba(200, 150, 100, .12) 55%, rgba(0, 0, 0, 0) 85%);
+    opacity: .5;
+    background: radial-gradient(ellipse 72vh 62vh at 50% 100%,
+      #ffc873 0%, #f2a95c 20%, rgba(220, 146, 82, .9) 40%, rgba(180, 116, 74, .6) 62%, rgba(130, 90, 70, .25) 83%, rgba(90, 70, 65, 0) 100%);
   }
   #hotspot {
-    position: absolute; left: 50%; top: var(--bar);
-    width: 340px; height: 160px; transform: translate(-50%, -100%);
-    background: radial-gradient(ellipse 50% 70% at 50% 100%, rgba(255, 250, 235, .95), rgba(255, 246, 225, 0) 70%);
-    pointer-events: none;
+    position: absolute; left: 50%; top: var(--bar); width: 260px; height: 90px; margin: -90px 0 0 -130px;
+    background: radial-gradient(ellipse 50% 90% at 50% 100%, rgba(255, 236, 170, .8), rgba(255, 226, 150, 0) 72%);
+    transform: translateX(var(--cx)); transition: transform var(--ct) var(--ce); pointer-events: none;
   }
-  body.night #hotspot { background: radial-gradient(ellipse 50% 70% at 50% 100%, rgba(255, 200, 130, .45), rgba(255, 180, 110, 0) 70%); }
+  body.night #hotspot { opacity: .55; }
 
   .cglow {
     position: absolute; width: 110vmin; height: 110vmin;
@@ -86,36 +91,31 @@
   @keyframes glowf { 0%, 100% { opacity: .92; } 27% { opacity: .74; } 52% { opacity: 1; } 78% { opacity: .82; } }
 
   #front { position: fixed; inset: 0; pointer-events: none; }
-  #bar {
+  #bar {                                            /* riel de acero */
     position: absolute; left: -2%; right: -2%; top: var(--bar);
-    height: 4px; margin-top: -2px; border-radius: 2px;
-    background: linear-gradient(#77797d, #2e2f32 55%, #1c1d1f);
-    box-shadow: 0 2px 4px rgba(0,0,0,.25), 0 -1px 0 rgba(255,255,255,.35);
+    height: 9px; margin-top: -4px;
+    background: linear-gradient(#232838 0%, #2b3144 14%, #8fafdc 32%, #a5c0e6 40%, #54698c 54%, #18232c 68%, #0e1518 100%);
+    box-shadow: 0 3px 7px rgba(24, 24, 40, .3);
   }
-  body.night #bar { background: linear-gradient(#4a4644, #1d1b1a 55%, #0d0c0c); box-shadow: 0 2px 4px rgba(0,0,0,.5), 0 -1px 0 rgba(255,220,180,.12); }
+  body.night #bar { background: linear-gradient(#0c0e14 0%, #141823 14%, #4d6487 32%, #5d769c 40%, #2b374b 54%, #0c1217 68%, #06090a 100%); box-shadow: 0 3px 8px rgba(0,0,0,.6); }
   #pill {
     position: absolute; left: 50%; top: var(--bar);
-    width: 62px; height: 24px; border-radius: 12px;
-    transform: translate(-50%, -50%);
-    background: linear-gradient(180deg, #ffffff 0%, #f3f3f1 55%, #d9d9d8 100%);
-    box-shadow: 0 -6px 22px 8px rgba(255, 246, 222, .55), 0 3px 6px rgba(0,0,0,.28), inset 0 1px 0 #fff;
-    transition: transform 60ms ease-out;
+    width: 68px; height: 27px; border-radius: 12px;
+    transform: translate(calc(-50% + var(--cx)), calc(-50% + 1px));
+    background: linear-gradient(180deg, #2c2546 0%, #50466f 9%, #8f86bb 15%, #4a3f69 25%, #3a3056 50%, #2a2241 82%, #1b152d 100%);
+    box-shadow: 0 5px 9px rgba(22, 18, 40, .42), inset 0 0 0 1px rgba(20, 14, 36, .45);
+    transition: transform var(--ct) var(--ce);
   }
-  body.night #pill {
-    background: linear-gradient(180deg, #f2e7d4 0%, #d8ccb8 55%, #a99f8f 100%);
-    box-shadow: 0 -6px 26px 10px rgba(255, 190, 110, .35), 0 3px 6px rgba(0,0,0,.6), inset 0 1px 0 #fff4e0;
+  body.night #pill { box-shadow: 0 5px 10px rgba(0,0,0,.7), inset 0 0 0 1px rgba(10, 6, 20, .5); }
+  #pill::before {                                   /* tres lucecitas */
+    content: ''; position: absolute; left: 11px; top: 14px; width: 4px; height: 4px; border-radius: 50%;
+    background: #f3e3b4; box-shadow: 0 0 5px rgba(255, 226, 150, .9), 8px 0 0 #e79aa6, 8px 0 5px rgba(240, 130, 150, .6), 16px 0 0 #7a6f9c;
   }
-  #pill::before, #pill::after {
-    content: ''; position: absolute; top: 50%; width: 4px; height: 4px; margin-top: -2px;
-    border-radius: 50%; background: #9a9b9e; box-shadow: inset 0 1px 1px rgba(0,0,0,.35);
-  }
-  #pill::before { left: 17px; }
-  #pill::after  { left: 24px; background: #b7b8ba; }
-  #pill.hit { transform: translate(-50%, calc(-50% + 1px)); }
+  #pill.hit { margin-top: 1px; }   /* sin tocar transform: reiniciaría el viaje y la cápsula se separaría de su luz */
 
   #vignette {
     position: fixed; inset: 0; pointer-events: none;
-    background: radial-gradient(ellipse 80% 75% at 45% 60%, transparent 55%, rgba(60, 62, 68, .28) 100%);
+    background: radial-gradient(ellipse 80% 75% at 45% 60%, transparent 55%, rgba(38, 38, 56, .34) 100%);
   }
   body.night #vignette { background: radial-gradient(ellipse 75% 70% at 50% 62%, transparent 40%, rgba(0, 0, 0, .65) 100%); }
 
@@ -123,12 +123,15 @@
   #sheet {
     position: fixed; inset: 0; pointer-events: none;
     clip-path: inset(0 0 calc(100% - var(--bar) - 1px) 0);   /* la hoja entra al rodillo */
-    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 42%);
-            mask-image: linear-gradient(to bottom, transparent 0%, #000 42%);
+    -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,.25) 0%, #000 34%);
+            mask-image: linear-gradient(to bottom, rgba(0,0,0,.25) 0%, #000 34%);
   }
-  body.night #sheet {
-    -webkit-mask-image: radial-gradient(ellipse calc(30% + var(--light) * 16%) calc(55% + var(--light) * 14%) at 50% var(--bar), #000 30%, transparent 100%);
-            mask-image: radial-gradient(ellipse calc(30% + var(--light) * 16%) calc(55% + var(--light) * 14%) at 50% var(--bar), #000 30%, transparent 100%);
+  body.night #sheet {                               /* solo se ve lo que alumbran la lámpara y las velas */
+    -webkit-mask-image: radial-gradient(ellipse calc(17% + var(--light) * 10%) calc(60% + var(--light) * 14%) at 50% var(--bar), #000 30%, transparent 100%);
+            mask-image: radial-gradient(ellipse calc(17% + var(--light) * 10%) calc(60% + var(--light) * 14%) at 50% var(--bar), #000 30%, transparent 100%);
+    -webkit-mask-size: 200% 100%; mask-size: 200% 100%;
+    -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
+    -webkit-mask-position: calc(-50vw + var(--cx)) 0; mask-position: calc(-50vw + var(--cx)) 0;
   }
   #paper {
     position: absolute; left: 50%;
@@ -157,12 +160,12 @@
     content: ''; position: absolute; z-index: -1;
     left: calc(var(--cw) * -6); width: calc(var(--cw) * 72);
     top: 0; height: calc(var(--lh) * 34);
-    background: linear-gradient(180deg, rgba(255, 253, 246, .5), rgba(252, 248, 238, .42));
-    box-shadow: 0 0 0 1px rgba(0,0,0,.04), 0 6px 28px rgba(0,0,0,.12);
+    background: linear-gradient(180deg, rgba(226, 229, 244, .2), rgba(226, 228, 240, .16));
+    box-shadow: 0 0 0 1px rgba(236, 238, 250, .16), 0 8px 34px rgba(30, 30, 52, .2);
     border-radius: 1px;
   }
   body.night #paper .pg::before {
-    background: linear-gradient(180deg, rgba(58, 53, 47, .7), rgba(46, 42, 38, .6));
+    background: linear-gradient(180deg, rgba(120, 122, 150, .16), rgba(110, 110, 135, .12));
     box-shadow: 0 0 0 1px rgba(255, 230, 200, .05), 0 6px 28px rgba(0,0,0,.5);
   }
   #paper .pg > b {
@@ -173,16 +176,16 @@
   /* guía en T */
   #caret {
     position: absolute; left: 50%;
-    top: calc(var(--bar) - var(--gap) + 3px);
-    height: calc(var(--gap) - 15px);
-    width: calc(var(--cw) * .8);
-    transform: translateX(-50%);
+    top: calc(var(--bar) - var(--gap) + 4px);
+    height: calc(var(--gap) - 17px);
+    width: calc(var(--cw) * 1.05);
+    transform: translateX(calc(-50% + var(--cx))); transition: transform var(--ct) var(--ce);
     animation: blink 1.15s steps(1) infinite;
   }
-  #caret::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 2px; background: var(--ink); }
-  #caret::after  { content: ''; position: absolute; left: 50%; width: 2px; margin-left: -1px; top: 0; bottom: 0; background: var(--ink); }
+  #caret::before { content: ''; position: absolute; left: 0; right: 0; top: 0; bottom: 0; border: solid var(--ink); border-width: 2px 0 1px; }
+  #caret::after  { content: ''; position: absolute; left: 50%; width: 1.5px; margin-left: -.75px; top: 0; bottom: 0; background: var(--ink); opacity: .6; }
   body.typing #caret { animation: none; opacity: 1; }
-  body.reviewing #caret { opacity: 0 !important; transition: opacity .2s; }
+  body.reviewing #caret { opacity: 0 !important; }
   #review {
     position: fixed; left: 50%; top: calc(var(--bar) + 22px); transform: translateX(-50%);
     font: 11px/1.4 var(--mono); letter-spacing: .08em; text-transform: uppercase;
@@ -217,6 +220,7 @@
     background: linear-gradient(90deg, #a2795a 0%, #e8c9a0 30%, #fbe6c4 48%, #d6b086 75%, #7a5a40 100%);
   }
   .candle.lit .wax::before { background: radial-gradient(ellipse at 50% 40%, #fff1c9, #e8c08c 70%); }
+  .candle.lit .wax::after { background: linear-gradient(90deg, #efd0a4, #fdeccd); }
   .candle .wick {
     position: absolute; left: 50%; bottom: calc(var(--h) + 1px); width: 2px; height: 9px; margin-left: -1px;
     background: linear-gradient(#111, #3a3029); border-radius: 1px;
@@ -402,8 +406,8 @@
     transition: transform .62s cubic-bezier(.7, 0, .2, 1), visibility 0s .62s;
   }
   body.shelf #shelf { transform: none; visibility: visible; transition: transform .62s cubic-bezier(.7, 0, .2, 1), visibility 0s; }
-  #room, #sheet, #front, #caret, #candles { transition: transform .62s cubic-bezier(.7, 0, .2, 1), filter .62s; }
-  body.shelf #room, body.shelf #sheet, body.shelf #front, body.shelf #caret, body.shelf #candles { transform: translateY(-14vh); filter: blur(3px); }
+  #room, #sheet, #front, #candles { transition: transform .62s cubic-bezier(.7, 0, .2, 1), filter .62s; }
+  body.shelf #room, body.shelf #sheet, body.shelf #front, body.shelf #candles { transform: translateY(-14vh); filter: blur(3px); }
   .sh-scroll { z-index: 0; position: absolute; inset: 0; overflow-y: auto; overflow-x: hidden; scrollbar-width: none; }
   .sh-scroll::-webkit-scrollbar { display: none; }
   .sh-top {
@@ -480,7 +484,10 @@
     -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
     transition: opacity .5s;
   }
-  #views, #menuBtn { --nv-fg: var(--ui-fg); --nv-bg: var(--ui-bg); --nv-bg2: var(--ui-bg2); --nv-line: var(--ui-line); }
+  #views, #menuBtn { --nv-fg: var(--ui-fg); --nv-bg: transparent; --nv-bg2: var(--ui-bg2); --nv-line: transparent; }
+  body:not(.shelf):not(.reader) #views, body:not(.shelf):not(.reader) #menuBtn { -webkit-backdrop-filter: none; backdrop-filter: none; }
+  body:not(.shelf):not(.reader) #views button.on { background: rgba(255, 255, 255, .2); color: var(--nv-fg); }
+  body.night:not(.shelf):not(.reader) #views button.on { background: rgba(255, 240, 220, .1); }
   body.shelf #views, body.shelf #menuBtn { --nv-fg: var(--sh-ink); --nv-bg: var(--sh-bg); --nv-bg2: var(--sh-bg); --nv-line: var(--f-line); }
   body.reader #views, body.reader #menuBtn { --nv-fg: #e8e3d9; --nv-bg: rgba(22, 21, 20, .88); --nv-bg2: #0d0d0d; --nv-line: rgba(255, 255, 255, .14); }
   body.typing:not(.shelf):not(.reader) #views { opacity: .1; }
@@ -501,7 +508,7 @@
     opacity: 0; visibility: hidden; transition: opacity .5s, visibility 0s .5s;
   }
   body.reader #reader { opacity: 1; visibility: visible; transition: opacity .5s, visibility 0s; }
-  body.reader #room, body.reader #sheet, body.reader #front, body.reader #caret, body.reader #candles { transform: translateY(-14vh); filter: blur(3px); }
+  body.reader #room, body.reader #sheet, body.reader #front, body.reader #candles { transform: translateY(-14vh); filter: blur(3px); }
   #rd-scroll { position: absolute; inset: 0; overflow: hidden; scrollbar-width: none; }
   #rd-scroll::-webkit-scrollbar { display: none; }
   #reader.zoomed #rd-scroll { overflow: auto; cursor: grab; }
@@ -608,15 +615,15 @@
 </head>
 <body>
   <div id="room">
-    <div id="beam-blur"><div id="beam"></div></div>
+    <div id="beam"></div>
     <div id="hotspot"></div>
   </div>
   <div id="sheet"><div id="paper"></div></div>
   <div id="front">
     <div id="bar"></div>
+    <div id="caret"></div>
     <div id="pill"></div>
   </div>
-  <div id="caret"></div>
   <div id="vignette"></div>
   <div id="candles"></div>
 
@@ -805,7 +812,7 @@
   let set = Object.assign({ real: false, night: false, muted: false, haptics: true, hapLevel: 'normal', candles: [false, false, false], seenCandles: false },
                           readJSON(SET_KEY));
   if (!TX[set.lang]) set.lang = /^es\b/i.test(navigator.language || '') ? 'es' : 'en';     // la primera vez, el idioma del sistema
-  let cw = 11, lh = 31, prevN = 0, prevX = 0, bellArmed = true, busy = false, composing = false;
+  let cw = 11, lh = 31, prevN = 0, prevX = 0, prevCx = 0, bellArmed = true, busy = false, composing = false;
   let lastStrike = null, xcol = null;
 
   function legacyDoc() {
@@ -1025,7 +1032,7 @@
   const esc = c => c === '&' ? '&amp;' : c === '<' ? '&lt;' : c === '>' ? '&gt;' : c;
 
   function measure() {
-    const fs = Math.max(11, Math.min(21, (innerWidth * 0.46) / (COLS * 0.6)));
+    const fs = Math.max(11, Math.min(21, (innerWidth * 0.54) / (COLS * 0.6)));
     lh = Math.round(fs * 1.62);
     root.style.setProperty('--fs', fs + 'px');
     root.style.setProperty('--lh', lh + 'px');
@@ -1085,7 +1092,13 @@
     paper.innerHTML = html;
     renderedBack = back;
 
-    const x = -(doc.col * cw + cw / 2);
+    // el papel queda centrado y quieto: lo que viaja es el carro, con su lámpara
+    const x = -COLS * cw / 2;
+    const cx = x + doc.col * cw + cw / 2, far = Math.abs(cx - prevCx) > cw * 7;
+    root.style.setProperty('--ct', !anim ? '0ms' : far ? '430ms' : '85ms');
+    root.style.setProperty('--ce', far ? 'cubic-bezier(.45, .05, .25, 1)' : 'cubic-bezier(.2, .8, .3, 1)');
+    root.style.setProperty('--cx', cx.toFixed(2) + 'px');
+    prevCx = cx;
     const dy = (n - prevN + (prevN ? p - pageOf(prevN - 1) : 0) * (PH - LPP)) * lh;   // al pasar de hoja también se recorre el espacio entre las dos
     if (anim && prevN && dy !== 0) {               // retorno de carro
       paper.style.transition = 'none';

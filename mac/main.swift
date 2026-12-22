@@ -50,7 +50,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKNavigationDelegate, 
         window.titleVisibility = .hidden
         window.titlebarAppearsTransparent = true
         window.isMovableByWindowBackground = false
-        window.backgroundColor = NSColor(red: 0.84, green: 0.85, blue: 0.86, alpha: 1)
+        window.backgroundColor = NSColor(red: 0.604, green: 0.62, blue: 0.69, alpha: 1)
         window.minSize = NSSize(width: 720, height: 520)
         window.collectionBehavior = [.fullScreenPrimary]
         window.contentView = webView

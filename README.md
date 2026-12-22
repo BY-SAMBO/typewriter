@@ -1,12 +1,50 @@
-# Typewriter
+![Typewriter: the only light on is the one over your next word](docs/hero.jpg)
 
-A quiet typewriter for Mac and Windows. The paper moves, the keys sound, and there is little else on the screen.
+<p align="center">
+  <a href="https://github.com/BY-SAMBO/typewriter/releases/latest/download/Typewriter-Mac.dmg"><b>Download for Mac</b></a>
+  &nbsp;&nbsp;·&nbsp;&nbsp;
+  <a href="https://github.com/BY-SAMBO/typewriter/releases/latest/download/Typewriter-Windows-Setup.exe"><b>Download for Windows</b></a>
+</p>
 
-**[Español más abajo](#español)**
+<p align="center">Free and open source · No account · Works offline · <a href="#español">Español</a></p>
 
-![Writing at night by candlelight](docs/night.png)
+---
 
-## Download
+## A lamp, a sheet, and the next line
+
+A small lamp rides the rail and lights the words as you type them. The keys strike, the bell rings near the margin, and Enter sends the carriage home.
+
+![The lamp follows every letter, then returns with the carriage](docs/demo.webp)
+
+## Leave your mistakes in
+
+Turn on **Realism** and ⌫ no longer erases: it types an X over the letter. The margin locks. After 28 lines the sheet comes out and a clean one rolls in. In **Free mode** it erases and wraps like any editor.
+
+![A crossed-out word in Realism](docs/realism.jpg)
+
+## Write after dark
+
+Night turns off the room. Click the candles to light them, and each one lets you see a little more of the page.
+
+![Writing at night by candlelight](docs/night.jpg)
+
+## Then sit back and read
+
+Your sheets go into a ring binder, two at a time. Turn them with ← → and zoom in with a pinch, Ctrl + wheel or the + and − buttons.
+
+![Two sheets in the ring binder](docs/read.jpg)
+
+## Everything in its folder
+
+The library is a filing drawer. Pull out a folder to open, read, rename or delete what is inside.
+
+![The library, with one folder pulled out](docs/library.jpg)
+
+**When it is done**, export to PDF with the cross-outs included, or to clean text.
+
+---
+
+## Install
 
 | | |
 |---|---|
@@ -17,25 +55,6 @@ The app is free and is not signed with a paid developer certificate, so your com
 
 - **Mac:** open the .dmg and drag Typewriter to Applications. Open it once and close the warning. Then go to **System Settings → Privacy & Security**, scroll down, click **Open Anyway** and enter your password. On macOS 12 it is in **System Preferences → Security & Privacy**.
 - **Windows:** run the installer. If you see "Windows protected your PC", click **More info → Run anyway**.
-
-## What it does
-
-**Write.** The carriage stays still and the sheet slides under it. A bell rings near the margin.
-
-- *Free mode* erases and wraps like any editor.
-- *Realism* behaves like the real machine: ⌫ types an X over the letter, the margin locks, and a full 28-line sheet comes out so a new one can go in.
-- *Night* turns off the lights. Click the candles to light them.
-
-**Read.** Your sheets in a ring binder, two at a time. Turn them with ← →, and zoom with a pinch, Ctrl + wheel or the + and − buttons.
-
-**Library.** A filing drawer with every document. Click a folder to pull it out.
-
-**Export** to PDF, cross-outs included, or to clean text.
-
-| | |
-|---|---|
-| ![A sheet in free mode](docs/write.png) | ![The ring binder](docs/read.png) |
-| ![Zoomed in](docs/zoom.png) | ![The library](docs/library.png) |
 
 The app is in English and Spanish. It follows your system language, and you can change it in the menu, where you will also find a short guide.
 
@@ -84,9 +103,29 @@ The code is under the [MIT License](LICENSE). The font and libraries below keep 
 
 # Español
 
-Una máquina de escribir tranquila para Mac y Windows. El papel se mueve, las teclas suenan y casi no hay nada más en la pantalla.
+![Typewriter: la única luz encendida es la que alumbra tu próxima palabra](docs/hero-es.jpg)
 
-## Descargar
+<p align="center">
+  <a href="https://github.com/BY-SAMBO/typewriter/releases/latest/download/Typewriter-Mac.dmg"><b>Descargar para Mac</b></a>
+  &nbsp;&nbsp;·&nbsp;&nbsp;
+  <a href="https://github.com/BY-SAMBO/typewriter/releases/latest/download/Typewriter-Windows-Setup.exe"><b>Descargar para Windows</b></a>
+</p>
+
+<p align="center">Gratis y de código abierto · Sin cuenta · Funciona sin internet</p>
+
+**Una lámpara, una hoja y la próxima línea.** Una lamparita viaja por el riel y alumbra las palabras mientras las escribes. Las teclas golpean, la campanita suena cerca del margen y Enter devuelve el carro.
+
+**Deja tus errores a la vista.** Con *Realismo*, ⌫ no borra: escribe una X encima. El margen se traba y, a las 28 líneas, sale la hoja y entra una limpia. En *modo libre* borra y pasa de línea como cualquier editor.
+
+**Escribe de noche.** *Noche* apaga el cuarto. Haz clic en las velas para encenderlas: cada una deja ver un poco más de la página.
+
+**Después, siéntate a leer.** Tus hojas van a una carpeta de anillos, de dos en dos. Se pasan con ← → y se acercan con un pellizco, Ctrl + rueda o los botones + y −.
+
+**Todo en su carpeta.** La biblioteca es un archivador: saca una carpeta para abrir, leer, renombrar o borrar lo que hay adentro.
+
+**Cuando termines**, exporta a PDF con los tachones incluidos, o a texto limpio.
+
+## Instalar
 
 | | |
 |---|---|
@@ -97,20 +136,6 @@ La app es gratis y no está firmada con un certificado de desarrollador de pago,
 
 - **Mac:** abre el .dmg y arrastra Typewriter a Aplicaciones. Ábrela una vez y cierra el aviso. Después ve a **Ajustes del Sistema → Privacidad y seguridad**, baja, haz clic en **Abrir igualmente** y escribe tu contraseña. En macOS 12 está en **Preferencias del Sistema → Seguridad y privacidad**.
 - **Windows:** abre el instalador. Si aparece "Windows protegió su PC", haz clic en **Más información → Ejecutar de todas formas**.
-
-## Qué hace
-
-**Escribir.** El carro se queda quieto y la hoja corre por debajo. Cerca del margen suena la campanita.
-
-- El *modo libre* borra y pasa de línea como cualquier editor.
-- *Realismo* funciona como la máquina de verdad: ⌫ escribe una X encima, el margen se traba y, al llenar 28 líneas, sale la hoja y entra una nueva.
-- *Noche* apaga la luz. Haz clic en las velas para encenderlas.
-
-**Leer.** Tus hojas en una carpeta de anillos, de dos en dos. Se pasan con ← → y se acercan con un pellizco, Ctrl + rueda o los botones + y −.
-
-**Biblioteca.** Un archivador con todos tus documentos. Haz clic en una carpeta para sacarla.
-
-**Exportar** a PDF, con tachones incluidos, o a texto limpio.
 
 La app está en español e inglés: toma el idioma del sistema y se cambia en el menú, donde también hay una guía corta. Los atajos son los de la tabla de arriba, con Ctrl en vez de ⌘ en Windows.
 
