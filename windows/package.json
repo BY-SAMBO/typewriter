@@ -1,0 +1,59 @@
+{
+  "name": "typewriter",
+  "productName": "Typewriter",
+  "version": "1.0.0",
+  "description": "A quiet typewriter for your computer.",
+  "author": "BY-SAMBO",
+  "main": "main.js",
+  "private": true,
+  "scripts": {
+    "prep": "node prep.js",
+    "start": "npm run prep && electron .",
+    "test": "npm run prep && electron test/smoke.js",
+    "dist": "npm run prep && electron-builder --win nsis --x64 --publish never"
+  },
+  "devDependencies": {
+    "electron": "45.8.2",
+    "electron-builder": "26.18.0"
+  },
+  "build": {
+    "appId": "local.typewriter.app",
+    "productName": "Typewriter",
+    "copyright": "Typewriter",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "web/**/*"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.png"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Typewriter",
+      "runAfterFinish": true,
+      "installerLanguages": [
+        "en_US",
+        "es_ES"
+      ],
+      "artifactName": "Typewriter-Windows-Setup.${ext}"
+    }
+  },
+  "homepage": "https://github.com/BY-SAMBO/typewriter"
+}
