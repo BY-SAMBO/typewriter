@@ -14,7 +14,7 @@
 
 A small lamp rides the rail and lights the words as you type them. The keys strike, the bell rings near the margin, and Enter sends the carriage home.
 
-![The lamp follows every letter, then returns with the carriage](docs/demo.webp)
+![The lamp follows every letter, then returns with the carriage](docs/typing.webp)
 
 ## Leave your mistakes in
 
